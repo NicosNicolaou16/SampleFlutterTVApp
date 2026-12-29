@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:samplefluttertvapp/views/ships_screen/ships_screen.dart';
+import 'package:samplefluttertvapp/views/galaxies_screen/galaxies_screen.dart';
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -12,7 +12,7 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         primarySwatch: Colors.blue,
       ),
-      home: const ShipsScreen(),
+      home: const GalaxiesScreen(),
     );
   }
 }

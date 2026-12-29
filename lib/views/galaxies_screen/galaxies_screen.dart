@@ -3,23 +3,21 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:samplefluttertvapp/data/models/galaxies/galaxies_data_model.dart';
 import 'package:samplefluttertvapp/utils/alerts_dialog/alerts_dialog.dart';
-import 'package:samplefluttertvapp/views/ships_screen/ships_bloc/ships_bloc.dart';
-import 'package:samplefluttertvapp/views/ships_screen/ships_bloc/galaxies_events.dart';
-import 'package:samplefluttertvapp/views/ships_screen/ships_bloc/galaxies_states.dart';
+import 'package:samplefluttertvapp/views/galaxies_screen/galaxies_bloc/galaxies_bloc.dart';
+import 'package:samplefluttertvapp/views/galaxies_screen/galaxies_bloc/galaxies_events.dart';
+import 'package:samplefluttertvapp/views/galaxies_screen/galaxies_bloc/galaxies_states.dart';
 
-import '../ship_details_screen/ship_details_screen.dart';
-
-class ShipsScreen extends StatefulWidget {
-  const ShipsScreen({super.key});
+class GalaxiesScreen extends StatefulWidget {
+  const GalaxiesScreen({super.key});
 
   @override
-  State<ShipsScreen> createState() => _ShipsScreenState();
+  State<GalaxiesScreen> createState() => _GalaxiesScreenState();
 }
 
-class _ShipsScreenState extends State<ShipsScreen> {
+class _GalaxiesScreenState extends State<GalaxiesScreen> {
   void _init(BuildContext context) {
-    context.read<ShipsBloc>().add(ShipsFetchData());
-    context.read<ShipsBloc>().add(ShipsFromLocalDatabase());
+    context.read<GalaxiesBloc>().add(GalaxiesFetchData());
+    context.read<GalaxiesBloc>().add(GalaxiesFromLocalDatabase());
   }
 
   @override
@@ -30,17 +28,17 @@ class _ShipsScreenState extends State<ShipsScreen> {
           centerTitle: true,
           elevation: 0,
           title: const Text(
-            "Ships List",
+            "Galaxies List",
             style: TextStyle(
               fontSize: 21,
             ),
           ),
         ),
         body: BlocProvider(
-          create: (_) => ShipsBloc(),
-          child: BlocConsumer<ShipsBloc, ShipsStates>(
+          create: (_) => GalaxiesBloc(),
+          child: BlocConsumer<GalaxiesBloc, GalaxiesStates>(
             listener: (context, state) {
-              if (state.shipStatus == ShipStatus.error) {
+              if (state.galaxiesStatus == GalaxiesStatus.error) {
                 AlertsDialog.showAlertDialog(state.error ?? "", context);
               }
             },
@@ -53,12 +51,12 @@ class _ShipsScreenState extends State<ShipsScreen> {
     );
   }
 
-  Widget _states(ShipsStates state, BuildContext context) {
-    if (state.shipStatus == ShipStatus.initial) {
+  Widget _states(GalaxiesStates state, BuildContext context) {
+    if (state.galaxiesStatus == GalaxiesStatus.initial) {
       _init(context);
-    } else if (state.shipStatus == ShipStatus.loaded) {
+    } else if (state.galaxiesStatus == GalaxiesStatus.loaded) {
       return _mainView(state, context);
-    } else if (state.shipStatus == ShipStatus.loading) {
+    } else if (state.galaxiesStatus == GalaxiesStatus.loading) {
       return const Center(
         child: CircularProgressIndicator(),
       );
@@ -66,19 +64,19 @@ class _ShipsScreenState extends State<ShipsScreen> {
     return _mainView(state, context);
   }
 
-  Widget _mainView(ShipsStates state, BuildContext context) {
-    return _listOfShips(state.shipsDataModelList);
+  Widget _mainView(GalaxiesStates state, BuildContext context) {
+    return _listOfGalaxies(state.galaxiesDataModelList);
   }
 
-  Widget _listOfShips(List<ShipsDataModel> shipsDataModelList) {
+  Widget _listOfGalaxies(List<GalaxiesDataModel> galaxiesDataModelList) {
     return SizedBox(
       height: double.infinity,
       width: double.infinity,
       child: ListView.builder(
           shrinkWrap: true,
-          itemCount: shipsDataModelList.length,
+          itemCount: galaxiesDataModelList.length,
           itemBuilder: (context, index) {
-            ShipsDataModel shipsDataModel = shipsDataModelList[index];
+            GalaxiesDataModel galaxiesDataModel = galaxiesDataModelList[index];
             return Container(
               height: 250,
               width: double.infinity,
@@ -86,26 +84,26 @@ class _ShipsScreenState extends State<ShipsScreen> {
               child: ListView.builder(
                   shrinkWrap: true,
                   scrollDirection: Axis.horizontal,
-                  itemCount: shipsDataModel.shipsInnerDataModel.length,
+                  itemCount: galaxiesDataModel.galaxiesInnerDataModel.length,
                   itemBuilder: (context, index) {
-                    ShipsInnerDataModel shipsInnerDataModel =
-                        shipsDataModel.shipsInnerDataModel[index];
-                    return _cardView(shipsInnerDataModel);
+                    GalaxiesInnerDataModel galaxiesInnerDataModel =
+                    galaxiesDataModel.galaxiesInnerDataModel[index];
+                    return _cardView(galaxiesInnerDataModel);
                   }),
             );
           }),
     );
   }
 
-  Widget _cardView(ShipsInnerDataModel shipsInnerDataModel) {
+  Widget _cardView(GalaxiesInnerDataModel galaxiesInnerDataModel) {
     return InkWell(
       onTap: () {
         Navigator.push(
           context,
           MaterialPageRoute(
-              builder: (context) => ShipDetailsScreen(
-                    shipId: shipsInnerDataModel.shipsEntity.id ?? "-1",
-                  )),
+              builder: (context) => GalaxyDetailsScreen(
+                galaxyId: galaxiesInnerDataModel.galaxiesEntity.id ?? -1,
+              )),
         );
       },
       child: Container(
@@ -126,7 +124,7 @@ class _ShipsScreenState extends State<ShipsScreen> {
               ClipRRect(
                 borderRadius: const BorderRadius.all(Radius.circular(15)),
                 child: CachedNetworkImage(
-                  imageUrl: shipsInnerDataModel.shipsEntity.image ?? "",
+                  imageUrl: galaxiesInnerDataModel.galaxiesEntity.image ?? "",
                   imageBuilder: (context, imageProvider) => Container(
                     decoration: BoxDecoration(
                       image: DecorationImage(
@@ -136,7 +134,7 @@ class _ShipsScreenState extends State<ShipsScreen> {
                     ),
                   ),
                   placeholder: (context, url) =>
-                      const CircularProgressIndicator(),
+                  const CircularProgressIndicator(),
                   errorWidget: (context, url, error) => const Icon(Icons.image),
                   height: 150,
                   width: 150,
@@ -148,7 +146,7 @@ class _ShipsScreenState extends State<ShipsScreen> {
               SizedBox(
                 width: 200,
                 child: Text(
-                  shipsInnerDataModel.shipsEntity.shipName ?? "",
+                  galaxiesInnerDataModel.galaxiesEntity.name ?? "",
                   textAlign: TextAlign.center,
                   maxLines: 1,
                   style: const TextStyle(
@@ -160,7 +158,7 @@ class _ShipsScreenState extends State<ShipsScreen> {
               SizedBox(
                 width: 200,
                 child: Text(
-                  shipsInnerDataModel.shipsEntity.shipType ?? "",
+                  galaxiesInnerDataModel.galaxiesEntity.galaxyType ?? "",
                   textAlign: TextAlign.center,
                   maxLines: 1,
                   style: const TextStyle(
