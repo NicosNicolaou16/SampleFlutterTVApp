@@ -3,9 +3,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:samplefluttertvapp/data/models/galaxy_details/galaxy_details_data_model.dart';
 import 'package:samplefluttertvapp/utils/alerts_dialog/alerts_dialog.dart';
-import 'package:samplefluttertvapp/views/galaxy_details_screen/galaxy_details_bloc/galaxy_details_bloc.dart';
-import 'package:samplefluttertvapp/views/galaxy_details_screen/galaxy_details_bloc/galaxy_details_events.dart';
-import 'package:samplefluttertvapp/views/galaxy_details_screen/galaxy_details_bloc/galaxy_details_states.dart';
+import 'package:samplefluttertvapp/views/ship_details_screen/galaxy_details_bloc/galaxy_details_bloc.dart';
+import 'package:samplefluttertvapp/views/ship_details_screen/galaxy_details_bloc/galaxy_details_events.dart';
+import 'package:samplefluttertvapp/views/ship_details_screen/galaxy_details_bloc/galaxy_details_states.dart';
 
 class GalaxyDetailsScreen extends StatefulWidget {
   final int galaxyId;
