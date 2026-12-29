@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:samplefluttertvapp/views/ships_screen/ships_screen.dart';
 
 class MyApp extends StatelessWidget {
