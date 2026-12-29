@@ -1,5 +1,5 @@
 
-import 'package:samplefluttertvapp/data/database/entities/ships_entity.dart';
+import 'package:samplefluttertvapp/data/database/entities/galaxies_entity.dart';
 
 class ShipDetailsDataModel {
   final ShipsEntity shipsEntity;

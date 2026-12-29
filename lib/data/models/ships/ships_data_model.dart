@@ -1,4 +1,4 @@
-import 'package:samplefluttertvapp/data/database/entities/ships_entity.dart';
+import 'package:samplefluttertvapp/data/database/entities/galaxies_entity.dart';
 
 class ShipsDataModel {
   final List<ShipsInnerDataModel> shipsInnerDataModel;
