@@ -19,12 +19,7 @@ android {
 
     kotlin {
         compilerOptions {
-            jvmTarget = JvmTarget.fromTarget("21")
-        }
-        sourceSets {
-            named("main") {
-                kotlin.setSrcDirs(listOf("src/main/kotlin"))
-            }
+            jvmTarget = JvmTarget.JVM_21
         }
     }
 
