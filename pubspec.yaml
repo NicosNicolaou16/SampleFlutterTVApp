@@ -37,7 +37,7 @@ dependencies:
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^2.0.0
   flutter_bloc: ^9.1.1
-  dio: ^5.9.2
+  dio: ^5.12.0
   drift: ^2.32.1
   sqlite3_flutter_libs: ^0.5.41
   path_provider: ^2.1.5
