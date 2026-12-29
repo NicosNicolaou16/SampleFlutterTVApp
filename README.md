@@ -72,7 +72,7 @@ To support Android TV, update your `AndroidManifest.xml` with the following:
 ## 📊 Versioning
 
 - **Flutter SDK:** **3.50.4**
-- **Dart Version:** **3.11.4**
+- **Dart Version:** **3.14.4**
 
 ## 🌐 API & Data Sources
 
