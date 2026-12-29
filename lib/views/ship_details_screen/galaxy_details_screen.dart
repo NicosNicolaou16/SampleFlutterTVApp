@@ -1,24 +1,26 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:samplefluttertvapp/data/models/galaxy_details/ship_details_data_model.dart';
+import 'package:samplefluttertvapp/data/models/galaxy_details/galaxy_details_data_model.dart';
 import 'package:samplefluttertvapp/utils/alerts_dialog/alerts_dialog.dart';
-import 'package:samplefluttertvapp/views/ship_details_screen/ship_details_bloc/ship_details_bloc.dart';
-import 'package:samplefluttertvapp/views/ship_details_screen/ship_details_bloc/galaxy_details_events.dart';
-import 'package:samplefluttertvapp/views/ship_details_screen/ship_details_bloc/ship_details_states.dart';
+import 'package:samplefluttertvapp/views/galaxy_details_screen/galaxy_details_bloc/galaxy_details_bloc.dart';
+import 'package:samplefluttertvapp/views/galaxy_details_screen/galaxy_details_bloc/galaxy_details_events.dart';
+import 'package:samplefluttertvapp/views/galaxy_details_screen/galaxy_details_bloc/galaxy_details_states.dart';
 
-class ShipDetailsScreen extends StatefulWidget {
-  final String shipId;
+class GalaxyDetailsScreen extends StatefulWidget {
+  final int galaxyId;
 
-  const ShipDetailsScreen({super.key, required this.shipId});
+  const GalaxyDetailsScreen({super.key, required this.galaxyId});
 
   @override
-  State<ShipDetailsScreen> createState() => _ShipDetailsScreenState();
+  State<GalaxyDetailsScreen> createState() => _GalaxyDetailsScreenState();
 }
 
-class _ShipDetailsScreenState extends State<ShipDetailsScreen> {
+class _GalaxyDetailsScreenState extends State<GalaxyDetailsScreen> {
   void _init(BuildContext context) {
-    context.read<ShipDetailsBloc>().add(ShipDetailsLocalQuery(widget.shipId));
+    context
+        .read<GalaxyDetailsBloc>()
+        .add(GalaxyDetailsLocalQuery(widget.galaxyId));
   }
 
   @override
@@ -37,10 +39,10 @@ class _ShipDetailsScreenState extends State<ShipDetailsScreen> {
           ),
         ),
         body: BlocProvider(
-          create: (_) => ShipDetailsBloc(),
-          child: BlocConsumer<ShipDetailsBloc, ShipDetailsStates>(
+          create: (_) => GalaxyDetailsBloc(),
+          child: BlocConsumer<GalaxyDetailsBloc, GalaxyDetailsStates>(
             listener: (context, state) {
-              if (state.shipDetailsStatus == ShipDetailsStatus.error) {
+              if (state.galaxyDetailsStatus == GalaxyDetailsStatus.error) {
                 AlertsDialog.showAlertDialog(state.error ?? "", context);
               }
             },
@@ -53,12 +55,12 @@ class _ShipDetailsScreenState extends State<ShipDetailsScreen> {
     );
   }
 
-  Widget _states(ShipDetailsStates state, BuildContext context) {
-    if (state.shipDetailsStatus == ShipDetailsStatus.initial) {
+  Widget _states(GalaxyDetailsStates state, BuildContext context) {
+    if (state.galaxyDetailsStatus == GalaxyDetailsStatus.initial) {
       _init(context);
-    } else if (state.shipDetailsStatus == ShipDetailsStatus.loaded) {
+    } else if (state.galaxyDetailsStatus == GalaxyDetailsStatus.loaded) {
       return _mainView(state, context);
-    } else if (state.shipDetailsStatus == ShipDetailsStatus.loading) {
+    } else if (state.galaxyDetailsStatus == GalaxyDetailsStatus.loading) {
       return const Center(
         child: CircularProgressIndicator(),
       );
@@ -66,24 +68,24 @@ class _ShipDetailsScreenState extends State<ShipDetailsScreen> {
     return _mainView(state, context);
   }
 
-  Widget _mainView(ShipDetailsStates state, BuildContext context) {
+  Widget _mainView(GalaxyDetailsStates state, BuildContext context) {
     return ListView.builder(
-        itemCount: state.shipDetailsDataModelList.length,
+        itemCount: state.galaxyDetailsDataModelList.length,
         itemBuilder: (context, index) {
-          ShipDetailsDataModel shipDetailsDataModel =
-              state.shipDetailsDataModelList[index];
-          if (shipDetailsDataModel.shipDetailsViewType ==
-              ShipDetailsViewType.photoViewType) {
-            return _imageView(shipDetailsDataModel);
+          GalaxyDetailsDataModel galaxyDetailsDataModel =
+          state.galaxyDetailsDataModelList[index];
+          if (galaxyDetailsDataModel.galaxyDetailsViewType ==
+              GalaxyDetailsViewType.photoViewType) {
+            return _imageView(galaxyDetailsDataModel);
           } else {
-            return _infoView(shipDetailsDataModel);
+            return _infoView(galaxyDetailsDataModel);
           }
         });
   }
 
-  Widget _imageView(ShipDetailsDataModel shipDetailsDataModel) {
+  Widget _imageView(GalaxyDetailsDataModel galaxyDetailsDataModel) {
     return CachedNetworkImage(
-      imageUrl: shipDetailsDataModel.shipsEntity.image ?? "",
+      imageUrl: galaxyDetailsDataModel.galaxiesEntity.image ?? "",
       imageBuilder: (context, imageProvider) => Container(
         decoration: BoxDecoration(
           image: DecorationImage(
@@ -99,19 +101,19 @@ class _ShipDetailsScreenState extends State<ShipDetailsScreen> {
     );
   }
 
-  Widget _infoView(ShipDetailsDataModel shipDetailsDataModel) {
+  Widget _infoView(GalaxyDetailsDataModel galaxyDetailsDataModel) {
     return Center(
       child: Column(
         children: [
           Text(
-            shipDetailsDataModel.shipsEntity.shipName ?? "",
+            galaxyDetailsDataModel.galaxiesEntity.name ?? "",
             style: const TextStyle(
               color: Colors.black,
               fontSize: 17,
             ),
           ),
           Text(
-            shipDetailsDataModel.shipsEntity.shipType ?? "",
+            galaxyDetailsDataModel.galaxiesEntity.galaxyType ?? "",
             style: const TextStyle(
               color: Colors.black,
               fontSize: 15,
