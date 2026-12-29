@@ -3,7 +3,7 @@ import 'package:samplefluttertvapp/data/database/entities/galaxies_entity.dart';
 import 'package:samplefluttertvapp/data/models/galaxies/galaxies_data_model.dart';
 import 'package:samplefluttertvapp/data/repositories/ships_repository.dart';
 import 'package:samplefluttertvapp/views/ships_screen/ships_bloc/galaxies_events.dart';
-import 'package:samplefluttertvapp/views/ships_screen/ships_bloc/ships_states.dart';
+import 'package:samplefluttertvapp/views/ships_screen/ships_bloc/galaxies_states.dart';
 
 class ShipsBloc extends Bloc<ShipsEvents, ShipsStates> {
   final ShipsRepository _shipsRepository = ShipsRepository();
