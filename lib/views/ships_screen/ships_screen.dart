@@ -1,7 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:samplefluttertvapp/data/models/ships/ships_data_model.dart';
+import 'package:samplefluttertvapp/data/models/galaxies/galaxies_data_model.dart';
 import 'package:samplefluttertvapp/utils/alerts_dialog/alerts_dialog.dart';
 import 'package:samplefluttertvapp/views/ships_screen/ships_bloc/ships_bloc.dart';
 import 'package:samplefluttertvapp/views/ships_screen/ships_bloc/ships_events.dart';

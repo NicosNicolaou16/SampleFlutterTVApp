@@ -1,4 +1,4 @@
-import 'package:samplefluttertvapp/data/models/ships/ships_data_model.dart';
+import 'package:samplefluttertvapp/data/models/galaxies/galaxies_data_model.dart';
 
 enum ShipStatus {
   initial,

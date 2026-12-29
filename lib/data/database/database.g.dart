@@ -143,7 +143,7 @@ class Ships extends Table with TableInfo<Ships, ShipsTable> {
   String get aliasedName => _alias ?? actualTableName;
   @override
   String get actualTableName => $name;
-  static const String $name = 'ships';
+  static const String $name = 'galaxies';
   @override
   VerificationContext validateIntegrity(Insertable<ShipsTable> instance,
       {bool isInserting = false}) {
@@ -826,7 +826,7 @@ class Position extends Table with TableInfo<Position, PositionTable> {
       'shipId', aliasedName, true,
       type: DriftSqlType.string,
       requiredDuringInsert: false,
-      $customConstraints: 'REFERENCES ships(id)');
+      $customConstraints: 'REFERENCES galaxies(id)');
   @override
   List<GeneratedColumn> get $columns => [id, latitude, longitude, shipId];
   @override
@@ -1078,7 +1078,7 @@ class Missions extends Table with TableInfo<Missions, MissionsTable> {
       'shipId', aliasedName, true,
       type: DriftSqlType.string,
       requiredDuringInsert: false,
-      $customConstraints: 'REFERENCES ships(id)');
+      $customConstraints: 'REFERENCES galaxies(id)');
   @override
   List<GeneratedColumn> get $columns => [id, name, flight, shipId];
   @override
