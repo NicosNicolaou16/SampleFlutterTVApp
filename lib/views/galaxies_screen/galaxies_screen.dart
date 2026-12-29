@@ -6,6 +6,7 @@ import 'package:samplefluttertvapp/utils/alerts_dialog/alerts_dialog.dart';
 import 'package:samplefluttertvapp/views/galaxies_screen/galaxies_bloc/galaxies_bloc.dart';
 import 'package:samplefluttertvapp/views/galaxies_screen/galaxies_bloc/galaxies_events.dart';
 import 'package:samplefluttertvapp/views/galaxies_screen/galaxies_bloc/galaxies_states.dart';
+import 'package:samplefluttertvapp/views/ship_details_screen/galaxy_details_screen.dart';
 
 class GalaxiesScreen extends StatefulWidget {
   const GalaxiesScreen({super.key});
