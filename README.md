@@ -76,8 +76,7 @@ To support Android TV, update your `AndroidManifest.xml` with the following:
 
 ## 🌐 API & Data Sources
 
-- **SpaceX-API (GitHub):** [r-spacex/SpaceX-API](https://github.com/r-spacex/SpaceX-API)
-- **Postman Documentation:** [SpaceX Data API](https://docs.spacexdata.com/?version=latest)
+- **space-json-sample (GitHub):** [https://github.com/NicosNicolaou16/space-json-sample]
 
 ## 📚 References
 
