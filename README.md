@@ -13,7 +13,7 @@
 
 This is a sample project that supports the Android TV OS app. It uses the BLoC architecture pattern, along with Dio for network management and Drift for database handling.
 
-<a title="simulator_image"><img src="Screenshot_20231119_183026.png" height="300" width="500"></a>
+<a title="simulator_image"><img src="Screenshot_20261230_002830.png" height="300" width="500"></a>
 
 > [!IMPORTANT]
 > NOTE: EXAMPLE FOR ANDROID ONLY. <br />
@@ -71,13 +71,12 @@ To support Android TV, update your `AndroidManifest.xml` with the following:
 
 ## 📊 Versioning
 
-- **Flutter SDK:** **3.41.6**
-- **Dart Version:** **3.11.4**
+- **Flutter SDK:** **3.50.4**
+- **Dart Version:** **3.14.4**
 
 ## 🌐 API & Data Sources
 
-- **SpaceX-API (GitHub):** [r-spacex/SpaceX-API](https://github.com/r-spacex/SpaceX-API)
-- **Postman Documentation:** [SpaceX Data API](https://docs.spacexdata.com/?version=latest)
+- **space-json-sample (GitHub):** [https://github.com/NicosNicolaou16/space-json-sample]
 
 ## 📚 References
 

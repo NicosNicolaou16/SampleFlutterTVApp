@@ -1,3 +1,3 @@
 class Api {
-  static const String shipsUrl = "https://api.spacexdata.com/v3/ships";
+  static const String galaxiesUrl = "https://raw.githubusercontent.com/NicosNicolaou16/space-json-sample/main/galaxies_response.json";
 }
