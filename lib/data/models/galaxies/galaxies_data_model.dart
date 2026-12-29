@@ -9,13 +9,11 @@ class GalaxiesDataModel {
       List<GalaxiesEntity> galaxiesEntityList) async {
     List<GalaxiesDataModel> galaxiesDataModelList = [];
 
-    for (int i = 0; i < 10; i++) {
-      List<GalaxiesInnerDataModel> galaxiesInnerList = [];
-      galaxiesEntityList.forEach((galaxiesEntity) {
-        galaxiesInnerList.add(GalaxiesInnerDataModel(galaxiesEntity));
-      });
-      galaxiesDataModelList.add(GalaxiesDataModel(galaxiesInnerList));
-    }
+    List<GalaxiesInnerDataModel> galaxiesInnerList = [];
+    galaxiesEntityList.forEach((galaxiesEntity) {
+      galaxiesInnerList.add(GalaxiesInnerDataModel(galaxiesEntity));
+    });
+    galaxiesDataModelList.add(GalaxiesDataModel(galaxiesInnerList));
 
     return galaxiesDataModelList;
   }
